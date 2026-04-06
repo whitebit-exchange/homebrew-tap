@@ -1,0 +1,69 @@
+name: Update Formula
+
+on:
+  repository_dispatch:
+    types: [release]
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update formula
+        env:
+          VERSION: ${{ github.event.client_payload.version }}
+          TAG: ${{ github.event.client_payload.tag }}
+          DARWIN_X64_SHA: ${{ github.event.client_payload.darwin_x64_sha256 }}
+          DARWIN_ARM64_SHA: ${{ github.event.client_payload.darwin_arm64_sha256 }}
+          LINUX_X64_SHA: ${{ github.event.client_payload.linux_x64_sha256 }}
+          LINUX_ARM64_SHA: ${{ github.event.client_payload.linux_arm64_sha256 }}
+          REPO: ${{ github.event.client_payload.repository }}
+        run: |
+          mkdir -p Formula
+          cat > Formula/whitebit.rb <<EOF
+          class Whitebit < Formula
+            desc "WhiteBIT Exchange CLI — trade, manage accounts, and query market data from the terminal"
+            homepage "https://github.com/${REPO}"
+            version "${VERSION}"
+            license "Apache-2.0"
+
+            on_macos do
+              if Hardware::CPU.arm?
+                url "https://github.com/${REPO}/releases/download/${TAG}/whitebit-darwin-arm64"
+                sha256 "${DARWIN_ARM64_SHA}"
+              else
+                url "https://github.com/${REPO}/releases/download/${TAG}/whitebit-darwin-x64"
+                sha256 "${DARWIN_X64_SHA}"
+              end
+            end
+
+            on_linux do
+              if Hardware::CPU.arm?
+                url "https://github.com/${REPO}/releases/download/${TAG}/whitebit-linux-arm64"
+                sha256 "${LINUX_ARM64_SHA}"
+              else
+                url "https://github.com/${REPO}/releases/download/${TAG}/whitebit-linux-x64"
+                sha256 "${LINUX_X64_SHA}"
+              end
+            end
+
+            def install
+              bin.install Dir["whitebit-*"].first => "whitebit"
+            end
+
+            test do
+              assert_match version.to_s, shell_output("#{bin}/whitebit --version")
+            end
+          end
+          EOF
+
+      - name: Commit and push
+        run: |
+          git config user.name "whitebit-robot"
+          git config user.email "robot@whitebit.com"
+          git add Formula/whitebit.rb
+          git diff --quiet --staged || git commit -m "Update whitebit formula to ${{ github.event.client_payload.tag }}"
+          git push

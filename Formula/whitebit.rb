@@ -1,28 +1,28 @@
 class Whitebit < Formula
   desc "WhiteBIT Exchange CLI"
   homepage "https://github.com/whitebit-exchange/whitebit-cli"
-  version "1.0.2"
+  version "1.0.3"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.2/whitebit-darwin-arm64"
-      sha256 "6f536a9de7e32c4d6fe9c3f9579a574188d7691b16c3c502d534cc7bdaecc287"
+      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.3/whitebit-darwin-arm64"
+      sha256 "17a83f11b6bca0e57106b516d11f346991a16f2779bf5af78bb2b53f9d71c0aa"
     end
     on_intel do
-      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.2/whitebit-darwin-x64"
-      sha256 "4ed4c2b95c35af4c6ca33254c731400418bea435c4382ee0034458725a77fef6"
+      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.3/whitebit-darwin-x64"
+      sha256 "a056b870cfce72281d956b2c3d7df361c70bf9e41a1692109db4a6f8fe466dde"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.2/whitebit-linux-arm64"
-      sha256 "35d30c54dbefad2c55e0d74dda343c7dd5e40f1f40efdee07a34b01b81cddfa7"
+      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.3/whitebit-linux-arm64"
+      sha256 "4309bcf4eb70b9b5d40baa65ae7a470855845ae1902474cf6683a3beead23d5e"
     end
     on_intel do
-      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.2/whitebit-linux-x64"
-      sha256 "6cefce8de50ebc01e229b2d40c8de328198c35390ae9566d788df0c4eb59b81b"
+      url "https://github.com/whitebit-exchange/whitebit-cli/releases/download/v1.0.3/whitebit-linux-x64"
+      sha256 "11a7936342186ecf97f489840cd02ad9f74bc146f3ac6668c7df3199a3ddfe93"
     end
   end
 
